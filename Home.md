@@ -263,7 +263,7 @@ todo/admin.py
 
 Todoモデルを管理画面に登録
 
-```
+```python3
 from django.contrib import admin
 from .models import Todo
 
@@ -300,7 +300,7 @@ from .forms import TodoForm
 
 # myproject/urls.py の編集
 
-```
+```python3
 from django.contrib import admin
 from django.urls import path, include
 
@@ -312,7 +312,7 @@ urlpatterns = [
 
 ### 一覧表示
 
-```python
+```python3
 def index(request):
     # GETパラメータに ?all=1 と指定された場合は全件を表示
     if request.GET.get('all') == '1':
@@ -327,7 +327,7 @@ def index(request):
 
 ### 追加
 
-```python
+```python3
 def add(request):
     # GETメソッドの場合は、データを渡していないフォーム
     # POSTメソッドの場合は、POSTされたデータを渡したフォームを生成
@@ -340,7 +340,7 @@ def add(request):
 
 ### 編集
 
-```python
+```python3
 def edit(request, pk):
     # データベースから既存のレコードを取得
     # 指定されたpkと一致するレコードがない場合には404 NotFoundのレスポンスを返す
@@ -356,7 +356,7 @@ def edit(request, pk):
 
 ### 完了
 
-```python
+```python3
 def done(request, pk):
     # データベースから既存のレコードを取得
     todo = get_object_or_404(Todo, pk=pk)
@@ -367,7 +367,7 @@ def done(request, pk):
 
 ### urls.py
 
-```python
+```python3
 from django.conf.urls import url
 from . import views
 
@@ -414,7 +414,7 @@ todo/templates/index.html
 
 todo/templates/add.html
 
-```
+```html
 <html><body>
 <h1>追加</h1>
 <div>
@@ -436,7 +436,7 @@ todo/templates/add.html
 
 todo/templates/edit.html
 
-```
+```html
 <html><body>
 <h1>編集</h1>
 <dev>
@@ -458,7 +458,7 @@ todo/templates/edit.html
 
 # サーバ起動
 
-```
+```bash
 (venv)$ pyhon manage.py runserver
 ```
 
@@ -466,10 +466,13 @@ todo/templates/edit.html
 
 ## venv
 
+```bash
 (venv) $ deactivate
+```
 
 ## conda
 
+```bash
 (venv) $ source deactivate
-
+```
 
