@@ -299,17 +299,6 @@ from .models import Todo
 from .forms import TodoForm
 ```
 
-# myproject/urls.py の編集
-
-```python3
-from django.contrib import admin
-from django.urls import path, include
-
-urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('', include('todo.urls')),  # todoアプリケーションのurls.pyを含める
-]
-```
 
 ### 一覧表示
 
@@ -365,8 +354,18 @@ def done(request, pk):
     todo.save()  # データベースに保存
     return redirect('index')
 ```
+# myproject/urls.py の編集
 
-### urls.py
+```python3
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('todo.urls')),  # todoアプリケーションのurls.pyを含める
+]
+```
+### todo/urls.py
 
 ```python3
 from django.conf.urls import url
