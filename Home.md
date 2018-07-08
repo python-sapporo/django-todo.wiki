@@ -43,6 +43,7 @@ $ source activate venv
 ### Windows
 
 ```bash
+> activate venv
 ```
 
 # 必須パッケージインストール
@@ -472,7 +473,14 @@ todo/templates/edit.html
 
 ## conda
 
+### Mac/Linux
+
 ```bash
 (venv) $ source deactivate
 ```
 
+### Windows
+
+```
+(venv) > deactivate
+```
