@@ -464,7 +464,7 @@ todo/templates/edit.html
 
 # 仮想環境の無効化
 
-## venv
+## virtualenv
 
 ```bash
 (venv) $ deactivate
