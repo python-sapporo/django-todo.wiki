@@ -4,7 +4,7 @@
 
 資料： [Djangoフレームワークの紹介](https://speakerdeck.com/tokibito/djangohuremuwakufalseshao-jie-osc2018do)
 
-この中のデモとして載っている ToDo アプリ()
+この資料の中にデモとして載っている ToDo アプリ(タスク管理、やることリスト)をハンズオン形式で実装します。
 
 # 仮想環境
 
@@ -91,9 +91,6 @@ $ python manage.py runserver
 
 Webプラウザで http://127.0.0.1:8000/ にアクセス
 
-
-
-
 # 各種設定
 
 `myproject/settings.py` をエディタでひらく。
@@ -156,6 +153,7 @@ INSTALLED_APPS = [
 ]
 ```
 
+
 # アプリケーション作成
 
 `todo` という名前のアプリケーションを作成します。
@@ -191,10 +189,13 @@ todoの下に templatesディレクトリを作成しておきます。
       |-- templates/ 追加
 ```
 
+### Mac/Linux の場合
 
 ```bash
 (venv) $ mkdir todo/templates
 ```
+
+### Windows の場合
 
 ```
 (venv) > md todo\templates
@@ -202,13 +203,16 @@ todoの下に templatesディレクトリを作成しておきます。
 
 ## MTVアーキテクチャ
 
-MVC
+WebアプリではMVCアーキテクチャを採用しているものが多いです。
 
 ```
 M モデル     データ構造
 V ビュー      ページ
 C コントロール モデルとビューをつなぐ制御
 ```
+
+Django は MVC に似ていますが、MTV アーキテクチャというものを採用しています。
+大部分は MVC アーキテクチャに似ていますが同じ「ビュー」という用語が別の意味で使われているので注意です。
 
 ```
 M モデル     データ構造
@@ -221,13 +225,17 @@ V ビュー     ページの表示処理(その中でモデルとの入出力も
 TODOのデータを扱うモデルクラスを models.py にクラスとして定義します。
 このクラスのインスタンス1つが、データベース上の1レコードに相当します。
 
-クラス定義
-
-* 名称
-* 完了
-* 作成日時
+データベースに登録する１レコードの内容は以下の３つの項目とします。
 
 ```
+* 名称      タスク/やることを表す文字列 
+* 完了      タスク/やることが完了したことを示すフラグ
+* 作成日時   タスク/やることを作成した日時
+```
+
+これを Django のモデルとして表すと以下のようになります。
+
+```python3
 from django.db import models
 
 # Create your models here.
@@ -240,7 +248,18 @@ class Todo(models.Model):
         return self.name
 ```
 
-## admin.py
+## モデルのマイグレーション
+
+モデルの定義内容をデータベースの管理情報として登録します。
+
+```bash
+(venv) $ python manage.py makemigrations todo
+(venv) $ python manage.py migrate
+```
+
+## モデルの名前の登録
+
+todo/admin.py
 
 Todoモデルを管理画面に登録
 
@@ -252,14 +271,44 @@ from .models import Todo
 admin.site.register(Todo)
 ```
 
-## views.py
+# ビューの作成
 
-```python
+## フォームの作成
+
+Todoモデルを編集するためのフォームクラスを作成します。
+todo/forms.py を作成して、以下の内容を記述します。
+
+```python3
+from django import forms
+from .models import Todo
+
+class TodoForm(forms.ModelForm):
+    class Meta:
+        model = Todo
+        fields = ['name', 'done']
+```
+
+ModelFormクラスを継承しているため、Todoモデルのフィールドから自動的にフォームフィールドが生成されます。
+
+## todo/views.py ファイルの編集
+
+```python3
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Todo
 from .forms import TodoForm
 ```
 
+# myproject/urls.py の編集
+
+```
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('todo.urls')),  # todoアプリケーションのurls.pyを含める
+]
+```
 
 ### 一覧表示
 
@@ -316,8 +365,6 @@ def done(request, pk):
     return redirect('index')
 ```
 
-## テンプレート
-
 ### urls.py
 
 ```python
@@ -332,16 +379,20 @@ urlpatterns = [
 ]
 ```
 
+## テンプレート
+
 ### 一覧表示
+
+todo/templates/index.html
 
 ```html
 <html><body>
 <h1>TODO</h1>
-<nav>
+<div>
 <a href="{% url 'index' %}">未完了</a>
 <a href="{% url 'index' %}?all=1">全部</a>
 <a href="{% url 'add' %}">追加</a>
-</nav>
+</div>
 
 <ul>
 {% for todo in todo_list %}
@@ -361,14 +412,16 @@ urlpatterns = [
 
 ### 追加
 
+todo/templates/add.html
+
 ```
 <html><body>
-<h1>TODO</h1>
-<nav>
+<h1>追加</h1>
+<div>
 <a href="{% url 'index' %}">未完了</a>
 <a href="{% url 'index' %}?all=1">全部</a>
 <a href="{% url 'add' %}">追加</a>
-</nav>
+</div>
 
 <form method="post">
 {% csrf_token %}
@@ -381,14 +434,16 @@ urlpatterns = [
 
 ### 編集
 
+todo/templates/edit.html
+
 ```
 <html><body>
-<h1>TODO</h1>
-<nav>
+<h1>編集</h1>
+<dev>
 <a href="{% url 'index' %}">未完了</a>
 <a href="{% url 'index' %}?all=1">全部</a>
 <a href="{% url 'add' %}">追加</a>
-</nav>
+</dev>
 
 <form method="post">
 {% csrf_token %}
@@ -399,30 +454,6 @@ urlpatterns = [
 </body></html>
 ```
 
-### 完了
-
-
-```
-
-```
-
-## forms.py
-
-```
-from django import forms
-from .models import Todo
-
-class TodoForm(forms.ModelForm):
-    """Todoモデルを編集するためのフォームクラス
-
-    ModelFormクラスを継承しているため、
-    Todoモデルのフィールドから自動的にフォームフィールドが生成されます
-    """
-    class Meta:
-        model = Todo
-        fields = ['name', 'done']
-
-```
 
 
 # サーバ起動
@@ -435,10 +466,10 @@ class TodoForm(forms.ModelForm):
 
 ## venv
 
-(venv)$ deactivate
+(venv) $ deactivate
 
 ## conda
 
-(venv)$ . deactivate
+(venv) $ source deactivate
 
 
