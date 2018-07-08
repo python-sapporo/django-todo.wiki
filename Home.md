@@ -136,23 +136,6 @@ LANGUAGE_CODE = 'ja'
 TIME_ZONE = 'Asia/Tokyo'
 ```
 
-## アプリケーション名
-
-今回作成するアプリケーションの名前 `todo` を以下のように INSTALLED_APPS リストに追加します。
-
-```python3
-# Application definition
-
-INSTALLED_APPS = [
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
-    'todo',  # 追加
-]
-```
 
 
 # アプリケーション作成
@@ -190,6 +173,8 @@ todoの下に templatesディレクトリを作成しておきます。
       |-- templates/ 追加
 ```
 
+
+
 ### Mac/Linux の場合
 
 ```bash
@@ -201,7 +186,23 @@ todoの下に templatesディレクトリを作成しておきます。
 ```
 (venv) > md todo\templates
 ```
+## アプリケーション名の登録
 
+今回作成するアプリケーションの名前 `todo` を以下のように settings.py の INSTALLED_APPS リストに追加します。
+
+```python3
+# Application definition
+
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'todo',  # 追加
+]
+```
 ## MTVアーキテクチャ
 
 WebアプリではMVCアーキテクチャを採用しているものが多いです。
